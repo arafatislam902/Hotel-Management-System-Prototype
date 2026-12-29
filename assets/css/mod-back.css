@@ -1,0 +1,11 @@
+/* module styles: mod-back (restaurant, discounts, payments, invoices, inventory, suppliers, staff) */
+.c-amber { color: var(--amber); }
+.po-lines td { vertical-align: middle; }
+.po-lines .input, .po-lines input, .po-lines select { width: 100%; }
+.perm-table input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--teal, #0ea5a4); cursor: pointer; }
+.perm-table tr.perm-mod td:first-child { font-weight: 600; }
+.roster-col .list-item { padding: 8px 10px; }
+.dept-card .dc-ic { width: 44px; height: 44px; font-size: 20px; border-radius: 12px; display: grid; place-items: center; }
+.roles-grid { display: grid; grid-template-columns: 260px 1fr; gap: 16px; }
+.roles-grid .table-wrap { overflow-x: auto; }
+@media (max-width: 900px) { .roles-grid { grid-template-columns: 1fr; } }

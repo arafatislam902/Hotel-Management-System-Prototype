@@ -1,0 +1,65 @@
+/* module styles: mod-ops (rooms, floors, calendar, housekeeping, maintenance) */
+
+/* form grid helper used by the availability search */
+.col-1 { grid-column: span 1; display: flex; align-items: flex-end; }
+
+/* ---------- Room drawer: 14-day availability strip ---------- */
+.avail-strip { display: grid; grid-template-columns: repeat(14, 1fr); gap: 3px; }
+.as-day { border-radius: 6px; padding: 4px 0; text-align: center; line-height: 1.15; cursor: pointer; transition: transform .12s, box-shadow .12s; border: 1px solid transparent; }
+.as-day:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm, 0 2px 6px rgba(15,23,42,.12)); }
+.as-dw { font-size: 9.5px; text-transform: uppercase; letter-spacing: .3px; opacity: .8; }
+.as-dn { font-size: 12px; font-weight: 700; }
+.as-in { background: var(--teal); color: #fff; }
+.as-res { background: var(--blue); color: #fff; }
+.as-block { background: repeating-linear-gradient(45deg, #dc2626, #dc2626 3px, #f87171 3px, #f87171 6px); color: #fff; cursor: not-allowed; }
+.as-free { background: var(--green-50); border-color: rgba(22,163,74,.35); color: var(--green); }
+
+/* ---------- Rooms: availability calendar matrix ---------- */
+.avail-cal { border-collapse: separate; border-spacing: 2px; }
+.avail-cal td, .avail-cal th { white-space: nowrap; }
+.avail-cal .ac-cell { height: 26px; min-width: 26px; padding: 0 !important; border-radius: 4px; border: 1px solid var(--border); }
+.avail-cal .ac-cell[data-bk] { cursor: pointer; border-color: transparent; }
+.avail-cal .ac-free { background: var(--green-50); cursor: pointer; transition: background .12s; }
+.avail-cal .ac-free:hover { background: var(--green); border-color: var(--green); }
+.avail-cal th.ac-today { color: var(--teal) !important; background: var(--teal-50); border-radius: 6px; }
+
+/* ---------- Floors: visual floor plan ---------- */
+.floor-plan { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; background: var(--surface); }
+.fp-wing { padding: 10px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.fp-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--text-3); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.fp-corridor { margin: 8px 0; padding: 7px 12px; border-radius: 6px; text-align: center; font-size: 11.5px; color: var(--text-3);
+  background: repeating-linear-gradient(90deg, transparent, transparent 14px, var(--border) 14px, var(--border) 28px); border: 1px dashed var(--border-strong); }
+.fp-corridor span { background: var(--surface); padding: 2px 10px; border-radius: 20px; }
+
+/* ---------- Calendar: availability summary row ---------- */
+.tl-availrow { background: var(--surface-2) !important; gap: 6px; }
+.tl-availcell { background: var(--surface-2) !important; display: flex; align-items: center; justify-content: center; font-size: 12px; height: 34px; }
+.tl-availcell.today { background: rgba(15,158,153,.10) !important; }
+
+/* ---------- Housekeeping board cards ---------- */
+.hk-card { border-left: 3px solid var(--border-strong); }
+.hk-card.pri-critical { border-left-color: var(--red); }
+.hk-card.pri-high { border-left-color: var(--orange, #ea7a12); }
+.hk-card.pri-medium { border-left-color: var(--amber, #c98a04); }
+.hk-card.pri-low { border-left-color: var(--teal); }
+.hk-card .btn-xs { flex: 1; justify-content: center; }
+
+/* ---------- Maintenance ---------- */
+.mt-oos { border-top: 3px solid var(--red); }
+.mt-oos .list-item { padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.mt-oos .list-item:hover { background: var(--surface-2); }
+.mt-steps { display: flex; gap: 6px; }
+.mt-step { flex: 1; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface-2); font-size: 12.5px; font-weight: 600; color: var(--text-3); }
+.mt-step > span { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; background: var(--border); color: var(--text-3); flex-shrink: 0; }
+.mt-step.on { background: var(--teal-50); color: var(--teal); }
+.mt-step.on > span { background: var(--teal); color: #fff; }
+.mt-step.done { color: var(--green); }
+.mt-step.done > span { background: var(--green); color: #fff; }
+
+@media (max-width: 760px) {
+  .avail-strip { grid-template-columns: repeat(7, 1fr); }
+  .mt-steps { flex-direction: column; }
+}
+
+/* responsive card grid (OOS rooms, technicians, housekeeping staff) */
+.ops-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
